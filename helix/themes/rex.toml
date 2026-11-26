@@ -1,0 +1,117 @@
+# Rex docs code palette for Helix
+# Colors sampled from https://www.superlogical.com/rex/docs (dark theme)
+
+"$schema" = "https://raw.githubusercontent.com/helix-editor/helix/master/theme-schema.json"
+
+# UI
+"ui.background"              = { bg = "bg" }
+"ui.text"                    = { fg = "text" }
+"ui.text.focus"              = { fg = "text", modifiers = ["bold"] }
+"ui.text.inactive"           = { fg = "comment" }
+"ui.text.info"               = { fg = "text", bg = "surface" }
+"ui.virtual.whitespace"      = { fg = "gutter" }
+"ui.virtual.indent-guide"    = { fg = "raised" }
+"ui.virtual.inlay-hint"      = { fg = "comment" }
+"ui.cursor"                  = { fg = "bg", bg = "focus" }
+"ui.cursor.primary"          = { fg = "bg", bg = "focus" }
+"ui.cursor.match"            = { bg = "raised", modifiers = ["underlined"] }
+"ui.cursor.insert"           = { fg = "bg", bg = "orange" }
+"ui.selection"               = { bg = "raised" }
+"ui.selection.primary"       = { bg = "raised" }
+"ui.cursorline.primary"      = { bg = "surface" }
+"ui.linenr"                  = { fg = "gutter" }
+"ui.linenr.selected"         = { fg = "text" }
+"ui.statusline"              = { fg = "text", bg = "surface" }
+"ui.statusline.inactive"     = { fg = "muted", bg = "bg" }
+"ui.statusline.normal"       = { fg = "bg", bg = "orange", modifiers = ["bold"] }
+"ui.statusline.insert"       = { fg = "bg", bg = "lavender", modifiers = ["bold"] }
+"ui.statusline.select"       = { fg = "bg", bg = "blue", modifiers = ["bold"] }
+"ui.bufferline"              = { fg = "muted", bg = "surface" }
+"ui.bufferline.active"       = { fg = "text", bg = "bg", modifiers = ["bold"] }
+"ui.popup"                   = { bg = "surface" }
+"ui.window"                  = { fg = "raised" }
+"ui.menu"                    = { fg = "text", bg = "surface" }
+"ui.menu.selected"           = { fg = "bg", bg = "orange" }
+"ui.menu.scroll"             = { fg = "muted", bg = "surface" }
+"ui.help"                    = { fg = "text", bg = "surface" }
+"ui.picker.header"           = { fg = "orange", modifiers = ["bold"] }
+
+# Syntax
+"attribute"                  = { fg = "blue" }
+"keyword"                    = { fg = "orange" }
+"keyword.control"            = { fg = "orange" }
+"keyword.operator"           = { fg = "rose" }
+"keyword.directive"          = { fg = "orange" }
+"keyword.function"           = { fg = "orange" }
+"keyword.storage"            = { fg = "orange" }
+"namespace"                  = { fg = "pink" }
+"punctuation"                = { fg = "muted" }
+"punctuation.delimiter"      = { fg = "muted" }
+"punctuation.bracket"        = { fg = "muted" }
+"punctuation.special"        = { fg = "rose" }
+"operator"                   = { fg = "rose" }
+"special"                    = { fg = "orange" }
+"variable"                   = { fg = "text" }
+"variable.parameter"         = { fg = "blue" }
+"variable.builtin"           = { fg = "pink" }
+"variable.other.member"      = { fg = "blue" }
+"type"                       = { fg = "pink" }
+"type.builtin"               = { fg = "pink" }
+"type.enum.variant"          = { fg = "pink" }
+"constructor"                = { fg = "pink" }
+"function"                   = { fg = "orange" }
+"function.builtin"           = { fg = "orange", modifiers = ["italic"] }
+"function.macro"             = { fg = "orange" }
+"function.method"            = { fg = "orange" }
+"string"                     = { fg = "lavender" }
+"string.regexp"              = { fg = "lavender" }
+"string.special"             = { fg = "lavender" }
+"string.special.url"         = { fg = "lavender", modifiers = ["underlined"] }
+"constant"                   = { fg = "lavender" }
+"constant.builtin"           = { fg = "lavender" }
+"constant.numeric"           = { fg = "lavender" }
+"constant.character"         = { fg = "lavender" }
+"constant.character.escape"  = { fg = "rose" }
+"comment"                    = { fg = "comment", modifiers = ["italic"] }
+"label"                      = { fg = "orange" }
+"tag"                        = { fg = "orange" }
+"markup.heading"             = { fg = "orange", modifiers = ["bold"] }
+"markup.bold"                = { modifiers = ["bold"] }
+"markup.italic"              = { modifiers = ["italic"] }
+"markup.strikethrough"       = { modifiers = ["crossed_out"] }
+"markup.link.url"            = { fg = "lavender", modifiers = ["underlined"] }
+"markup.link.text"           = { fg = "blue" }
+"markup.quote"               = { fg = "comment" }
+"markup.raw"                 = { fg = "lavender" }
+"markup.list"                = { fg = "orange" }
+"diff.plus"                  = { fg = "green" }
+"diff.minus"                 = { fg = "red" }
+"diff.delta"                 = { fg = "yellow" }
+
+# Diagnostics
+"error"                      = { fg = "red" }
+"warning"                    = { fg = "yellow" }
+"info"                       = { fg = "green" }
+"hint"                       = { fg = "comment" }
+"diagnostic.error"           = { underline = { style = "curl", color = "red" } }
+"diagnostic.warning"         = { underline = { style = "curl", color = "yellow" } }
+"diagnostic.info"            = { underline = { style = "curl", color = "green" } }
+"diagnostic.hint"            = { underline = { style = "curl", color = "comment" } }
+
+[palette]
+bg        = "#10120F"  # page background
+surface   = "#181C17"  # statusline, popups
+raised    = "#222720"  # selection, current line
+gutter    = "#4A5246"  # line numbers
+muted     = "#737B6F"  # prompt, punctuation
+comment   = "#92998F"  # comments
+text      = "#ECECEA"  # base text
+orange    = "#FF8B5D"  # functions, commands, keywords
+lavender  = "#C989FE"  # strings, numbers, constants
+blue      = "#8FA0FF"  # parameters, flags, members
+rose      = "#C0909C"  # operators
+pink      = "#FF71D6"  # variables, types
+red       = "#FF6E81"  # errors
+yellow    = "#E5C07B"  # warnings
+green     = "#8FD19E"  # diffs added, info
+focus     = "#C989FE"  # cursor, focus accent
