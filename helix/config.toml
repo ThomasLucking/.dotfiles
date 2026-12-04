@@ -1,4 +1,4 @@
-theme = "rex"
+theme = "paper_tide_glow"
 
 [editor]
 clipboard-provider = "pasteboard"

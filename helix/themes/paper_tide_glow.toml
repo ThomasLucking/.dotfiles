@@ -1,0 +1,128 @@
+# paper_tide_glow — high-saturation, multi-hue variant of paper_tide
+# Backups of paper_tide + paper_tide_vivid: ~/.config/helix/themes-backup/
+
+"ui.background" = { bg = "bg" }
+"ui.text" = "fg"
+"ui.text.focus" = { fg = "fg", modifiers = ["bold"] }
+"ui.text.inactive" = "muted"
+"ui.cursor" = { fg = "bg", bg = "sky" }
+"ui.cursor.primary" = { fg = "bg", bg = "sky" }
+"ui.cursor.insert" = { fg = "bg", bg = "green" }
+"ui.cursor.select" = { fg = "bg", bg = "mauve" }
+"ui.cursor.match" = { fg = "peach", bg = "selection", modifiers = ["bold"] }
+"ui.selection" = { bg = "selection" }
+"ui.selection.primary" = { bg = "selection_strong" }
+"ui.linenr" = "white_dim"
+"ui.linenr.selected" = { fg = "peach", modifiers = ["bold"] }
+"ui.cursorline.primary" = { bg = "bg_alt" }
+"ui.statusline" = { fg = "fg", bg = "white" }
+"ui.statusline.inactive" = { fg = "muted", bg = "bg_alt" }
+"ui.statusline.normal" = { fg = "bg", bg = "blue", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "bg", bg = "green", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "bg", bg = "mauve", modifiers = ["bold"] }
+"ui.popup" = { fg = "fg", bg = "bg_alt" }
+"ui.popup.info" = { fg = "fg", bg = "bg_alt" }
+"ui.window" = "border"
+"ui.help" = { fg = "fg", bg = "bg_alt" }
+"ui.menu" = { fg = "fg", bg = "bg_alt" }
+"ui.menu.selected" = { fg = "bg", bg = "blue", modifiers = ["bold"] }
+"ui.menu.scroll" = { fg = "sky", bg = "white" }
+"ui.picker.header" = { fg = "mauve", modifiers = ["bold"] }
+"ui.bufferline" = { fg = "muted", bg = "bg_alt" }
+"ui.bufferline.active" = { fg = "bg", bg = "sky", modifiers = ["bold"] }
+"ui.virtual.whitespace" = "white"
+"ui.virtual.indent-guide" = "white"
+"ui.virtual.ruler" = { bg = "bg_alt" }
+"ui.virtual.inlay-hint" = { fg = "lavender", modifiers = ["italic"] }
+"ui.virtual.jump-label" = { fg = "pink", modifiers = ["bold"] }
+"ui.highlight" = { bg = "selection" }
+
+"comment" = { fg = "muted", modifiers = ["italic"] }
+"comment.block.documentation" = { fg = "teal", modifiers = ["italic"] }
+"keyword" = { fg = "mauve", modifiers = ["bold"] }
+"keyword.control" = { fg = "mauve", modifiers = ["bold"] }
+"keyword.control.return" = { fg = "pink", modifiers = ["bold"] }
+"keyword.control.exception" = { fg = "red", modifiers = ["bold"] }
+"keyword.function" = { fg = "mauve", modifiers = ["bold"] }
+"keyword.storage" = { fg = "mauve", modifiers = ["bold"] }
+"keyword.directive" = "pink"
+"operator" = { fg = "sky", modifiers = ["bold"] }
+"punctuation" = "overlay"
+"punctuation.special" = "sky"
+"function" = { fg = "blue", modifiers = ["bold"] }
+"function.builtin" = "peach"
+"function.method" = "blue"
+"function.macro" = { fg = "pink", modifiers = ["bold"] }
+"type" = "yellow"
+"type.builtin" = { fg = "yellow", modifiers = ["italic"] }
+"type.enum.variant" = "teal"
+"constructor" = { fg = "sapphire", modifiers = ["bold"] }
+"variable" = "fg"
+"variable.builtin" = { fg = "red", modifiers = ["italic"] }
+"variable.parameter" = { fg = "maroon", modifiers = ["italic"] }
+"variable.other.member" = "lavender"
+"constant" = "peach"
+"constant.builtin" = { fg = "peach", modifiers = ["bold"] }
+"constant.numeric" = "peach"
+"constant.character" = "teal"
+"constant.character.escape" = { fg = "pink", modifiers = ["bold"] }
+"string" = "green"
+"string.regexp" = "pink"
+"string.special" = "sky"
+"label" = "sapphire"
+"namespace" = { fg = "yellow", modifiers = ["italic"] }
+"attribute" = "peach"
+"tag" = "blue"
+"special" = "sky"
+
+"markup.heading" = { fg = "mauve", modifiers = ["bold"] }
+"markup.heading.1" = { fg = "red", modifiers = ["bold"] }
+"markup.heading.2" = { fg = "peach", modifiers = ["bold"] }
+"markup.heading.3" = { fg = "yellow", modifiers = ["bold"] }
+"markup.bold" = { modifiers = ["bold"] }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.strikethrough" = { modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "sky", modifiers = ["underlined"] }
+"markup.link.text" = "lavender"
+"markup.list" = "peach"
+"markup.quote" = { fg = "muted", modifiers = ["italic"] }
+"markup.raw" = "green"
+
+"diff.plus" = "green"
+"diff.minus" = "red"
+"diff.delta" = "peach"
+
+"error" = "red"
+"warning" = "peach"
+"info" = "sky"
+"hint" = "teal"
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "peach", style = "curl" } }
+"diagnostic.info" = { underline = { color = "sky", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "teal", style = "curl" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+
+[palette]
+bg = "#F9F6EE"
+bg_alt = "#F0EADC"
+fg = "#3A3F58"
+muted = "#8C8FA1"
+overlay = "#7C7F93"
+selection = "#D0E4E7"
+selection_strong = "#B4DCEA"
+border = "#0080A8"
+white = "#E2DCCC"
+white_dim = "#B5AE9E"
+
+red = "#E01E44"
+maroon = "#E0525E"
+peach = "#F5650A"
+yellow = "#D98B10"
+green = "#3CA22A"
+teal = "#119A9E"
+sky = "#04A5E5"
+sapphire = "#1A8FC4"
+blue = "#1E66F5"
+lavender = "#6E7FF7"
+mauve = "#8A3BF0"
+pink = "#E35FC2"

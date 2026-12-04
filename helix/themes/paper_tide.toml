@@ -1,0 +1,106 @@
+# paper_tide — light theme
+# Previous theme was "rose_pine_moon" (built-in). Backup: ~/.config/helix/config.toml.bak-rose_pine_moon
+
+"ui.background" = { bg = "bg" }
+"ui.text" = "fg"
+"ui.text.focus" = { fg = "fg", modifiers = ["bold"] }
+"ui.text.inactive" = "muted"
+"ui.cursor" = { fg = "bg", bg = "cyan" }
+"ui.cursor.primary" = { fg = "bg", bg = "cyan" }
+"ui.cursor.match" = { bg = "selection", modifiers = ["bold"] }
+"ui.cursor.insert" = { fg = "bg", bg = "cyan" }
+"ui.cursor.select" = { fg = "bg", bg = "border" }
+"ui.selection" = { bg = "selection" }
+"ui.selection.primary" = { bg = "selection" }
+"ui.linenr" = "white_dim"
+"ui.linenr.selected" = { fg = "cyan", modifiers = ["bold"] }
+"ui.cursorline.primary" = { bg = "bg_alt" }
+"ui.statusline" = { fg = "fg", bg = "white" }
+"ui.statusline.inactive" = { fg = "muted", bg = "bg_alt" }
+"ui.statusline.normal" = { fg = "bg", bg = "blue", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "bg", bg = "green", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "bg", bg = "magenta", modifiers = ["bold"] }
+"ui.popup" = { fg = "fg", bg = "bg_alt" }
+"ui.popup.info" = { fg = "fg", bg = "bg_alt" }
+"ui.window" = "border"
+"ui.help" = { fg = "fg", bg = "bg_alt" }
+"ui.menu" = { fg = "fg", bg = "bg_alt" }
+"ui.menu.selected" = { fg = "fg", bg = "selection", modifiers = ["bold"] }
+"ui.menu.scroll" = { fg = "border", bg = "white" }
+"ui.picker.header" = { fg = "border", modifiers = ["bold"] }
+"ui.bufferline" = { fg = "muted", bg = "bg_alt" }
+"ui.bufferline.active" = { fg = "fg", bg = "selection", modifiers = ["bold"] }
+"ui.virtual.whitespace" = "white"
+"ui.virtual.indent-guide" = "white"
+"ui.virtual.ruler" = { bg = "bg_alt" }
+"ui.virtual.inlay-hint" = "muted"
+"ui.virtual.jump-label" = { fg = "red", modifiers = ["bold"] }
+"ui.highlight" = { bg = "selection" }
+
+"comment" = { fg = "muted", modifiers = ["italic"] }
+"keyword" = "magenta"
+"keyword.control" = "magenta"
+"keyword.function" = "magenta"
+"operator" = "cyan"
+"punctuation" = "muted"
+"function" = "blue"
+"function.builtin" = "blue"
+"function.macro" = "cyan"
+"type" = "yellow"
+"type.builtin" = "yellow"
+"constructor" = "yellow"
+"variable" = "fg"
+"variable.builtin" = "red"
+"variable.parameter" = "fg"
+"variable.other.member" = "border"
+"constant" = "red"
+"constant.numeric" = "red"
+"constant.character.escape" = "cyan"
+"string" = "green"
+"string.regexp" = "cyan"
+"label" = "cyan"
+"namespace" = "yellow"
+"attribute" = "yellow"
+"tag" = "blue"
+"special" = "cyan"
+
+"markup.heading" = { fg = "blue", modifiers = ["bold"] }
+"markup.bold" = { modifiers = ["bold"] }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.strikethrough" = { modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "cyan", modifiers = ["underlined"] }
+"markup.link.text" = "magenta"
+"markup.list" = "red"
+"markup.quote" = "muted"
+"markup.raw" = "green"
+
+"diff.plus" = "green"
+"diff.minus" = "red"
+"diff.delta" = "yellow"
+
+"error" = "red"
+"warning" = "yellow"
+"info" = "blue"
+"hint" = "cyan"
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "yellow", style = "curl" } }
+"diagnostic.info" = { underline = { color = "blue", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "cyan", style = "curl" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+
+[palette]
+bg = "#F9F6EE"
+bg_alt = "#F0EBDF"
+fg = "#3F4652"
+muted = "#8A8F98"
+selection = "#D0E4E7"
+border = "#18738E"
+black = "#3F4652"
+red = "#B85849"
+green = "#61904F"
+yellow = "#AA812A"
+blue = "#3F72B4"
+magenta = "#8A5A97"
+cyan = "#4090AD"
+white = "#E2DCCC"
+white_dim = "#B8B2A3"
