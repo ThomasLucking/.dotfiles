@@ -8,13 +8,13 @@
     "provider": "copilot",
   },
   "theme": {
-    "mode": "dark",
-    "light": "Catppuccin Latte",
-    "dark": "Rex",
+    "mode": "light",
+    "light": "Paper Tide Glow",
+    "dark": "One Dark",
   },
   "icon_theme": {
     "mode": "light",
-    "light": "Catppuccin Mocha",
+    "light": "Catppuccin Latte",
     "dark": "Catppuccin Mocha",
   },
 
@@ -24,7 +24,7 @@
   // VS Code: 13px * zoomLevel 1 (= 120%) ≈ 15.6px effective. Zed has no window zoom,
   // so bump the font sizes instead. Use 13 if you want the literal value.
   "buffer_font_size": 15.6,
-  "ui_font_size": 16,
+  "ui_font_size": 13,
   "buffer_font_weight": 700,
   "buffer_font_features": {
     "calt": true, // ligatures
@@ -105,5 +105,42 @@
         ],
       },
     },
+    // Rust: uses the rustup rust-analyzer component, so it always matches your toolchain.
+    "rust-analyzer": {
+      "binary": {
+        "path": "/Users/thomaslucking/.cargo/bin/rust-analyzer",
+      },
+      "initialization_options": {
+        // Clippy lints on every save (more and better hints than plain `cargo check`)
+        "check": {
+          "command": "clippy",
+        },
+        // Separate target dir so the editor never blocks your `cargo run`/`cargo build`
+        "cargo": {
+          "targetDir": true,
+          "allFeatures": true,
+        },
+        "procMacro": {
+          "enable": true,
+        },
+        // Show lifetime/closure hints: useful while learning ownership
+        "inlayHints": {
+          "lifetimeElisionHints": {
+            "enable": "skip_trivial",
+          },
+          "closureReturnTypeHints": {
+            "enable": "with_block",
+          },
+        },
+      },
+    },
+  },
+
+  // Inline type and parameter hints (rust-analyzer fills these in)
+  "inlay_hints": {
+    "enabled": true,
+    "show_type_hints": true,
+    "show_parameter_hints": true,
+    "show_other_hints": true,
   },
 }
