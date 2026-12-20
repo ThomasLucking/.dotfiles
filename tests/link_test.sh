@@ -16,6 +16,7 @@ setup() {
   echo 'function f; end' > "$DOTFILES/fish/functions/f.fish"
   echo '# shared conf' > "$DOTFILES/fish/conf.d/shared.fish"
   echo 'version: 1' > "$DOTFILES/gh/config.yml"
+  mkdir -p "$DOTFILES/herdr"; echo 'x = 1' > "$DOTFILES/herdr/config.toml"
   echo '{}' > "$DOTFILES/claude/settings.json"
   echo 'echo hi' > "$DOTFILES/claude/hooks/h.sh"
   echo 'echo s' > "$DOTFILES/claude/statusline.sh"
@@ -110,6 +111,12 @@ CASE="a skill that is a link in a repo is linked to its real folder (one hop)"
 setup; mkdir -p "$AGENT_SKILLS/viaagents"; echo '# v' > "$AGENT_SKILLS/viaagents/SKILL.md"
 ln -s "$AGENT_SKILLS/viaagents" "$AGENTS/viaagents"; run
 ok 'link_to "$HOME/.claude/skills/viaagents" "$AGENT_SKILLS/viaagents"'
+
+CASE="herdr: running state stays put, only config.toml is linked"
+setup; mkdir -p "$HOME/.config/herdr"; echo live > "$HOME/.config/herdr/session.json"; echo old > "$HOME/.config/herdr/config.toml"; run
+ok '[ -d "$HOME/.config/herdr" ] && [ ! -L "$HOME/.config/herdr" ]'
+ok '[ "$(cat "$HOME/.config/herdr/session.json")" = live ]'
+ok 'link_to "$HOME/.config/herdr/config.toml" "$DOTFILES/herdr/config.toml"'
 
 CASE="normal runs exit 0"
 setup; run

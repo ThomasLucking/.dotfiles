@@ -1,53 +1,42 @@
 #!/bin/bash
-
-CONFIG_DIR="$HOME/.config/sketchybar"
-PLUGIN_DIR="$CONFIG_DIR/plugins"
 source "$CONFIG_DIR/colors.sh"
-FONT="JetBrainsMono Nerd Font Mono"
+PLUGINS="$CONFIG_DIR/plugins"
+FONT="JetBrainsMono Nerd Font"
 
-sketchybar --bar position=top height=32 color=$MANTLE shadow=off padding_left=8 padding_right=8 sticky=on
+sketchybar --bar height=32 color=$BASE position=top sticky=on padding_left=8 padding_right=8
 
 sketchybar --default \
-  icon.font="$FONT:Bold:16.0" icon.color=$TEXT \
-  label.font="$FONT:Bold:14.0" label.color=$TEXT \
-  background.color=$SURFACE0 background.corner_radius=8 background.height=24 \
-  padding_left=3 padding_right=3 \
-  icon.padding_left=8 icon.padding_right=4 label.padding_left=4 label.padding_right=8
+  icon.font="$FONT:Bold:14.0" label.font="$FONT:Bold:13.0" \
+  icon.color=$TEXT label.color=$TEXT \
+  padding_left=4 padding_right=4 \
+  icon.padding_left=8 icon.padding_right=4 label.padding_right=8 \
+  background.color=$SURFACE0 background.corner_radius=8 background.height=24
 
-# ---- Left: AeroSpace workspaces ----
+# --- AeroSpace workspaces (left) ---
 sketchybar --add event aerospace_workspace_change
 for sid in $(aerospace list-workspaces --all); do
   sketchybar --add item space.$sid left \
     --subscribe space.$sid aerospace_workspace_change \
     --set space.$sid icon="$sid" label.drawing=off icon.padding_right=8 \
       click_script="aerospace workspace $sid" \
-      script="$PLUGIN_DIR/aerospace.sh $sid"
+      script="$PLUGINS/aerospace.sh $sid"
 done
 
-# ---- Right (first added = rightmost) ----
-sketchybar --add item clock e \
-  --set clock icon=󰥔 icon.color=$MAUVE update_freq=30 script="$PLUGIN_DIR/clock.sh" \
-  --subscribe clock system_woke
+# --- Spotify (center) ---
+sketchybar --add event spotify_change com.spotify.client.PlaybackStateChanged \
+  --add item spotify center \
+  --set spotify icon=󰓇 icon.color=$GREEN drawing=off label.max_chars=50 \
+    click_script="osascript -e 'tell application \"Spotify\" to playpause'" \
+    script="$PLUGINS/spotify.sh" \
+  --subscribe spotify spotify_change
 
-sketchybar --add item battery e \
-  --set battery update_freq=60 script="$PLUGIN_DIR/battery.sh" \
-  --subscribe battery power_source_change system_woke
-
-sketchybar --add item volume e \
-  --set volume icon.color=$YELLOW script="$PLUGIN_DIR/volume.sh" \
-  --subscribe volume volume_change
-
-sketchybar --add item wifi e \
-  --set wifi label.drawing=off icon.padding_right=8 icon.color=$BLUE script="$PLUGIN_DIR/wifi.sh" \
-  --subscribe wifi wifi_change system_woke
-
-sketchybar --add event input_change AppleSelectedInputSourcesChangedNotification \
-  --add item keyboard e \
-  --set keyboard icon=󰌌 icon.color=$MAUVE script="$PLUGIN_DIR/keyboard.sh" \
-  --subscribe keyboard input_change
-
-# stats.sh updates ram/cpu together, driven by the cpu item
-sketchybar --add item ram e --set ram icon=󰍛 icon.color=$PEACH \
-  --add item cpu e --set cpu icon=󰻠 icon.color=$GREEN update_freq=3 script="$PLUGIN_DIR/stats.sh"
+# --- Stats (right, first added = rightmost) ---
+sketchybar --add item battery right \
+  --set battery update_freq=60 script="$PLUGINS/battery.sh" \
+  --subscribe battery system_woke power_source_change \
+  --add item ram right \
+  --set ram update_freq=5 icon=󰍛 icon.color=$BLUE script="$PLUGINS/ram.sh" \
+  --add item cpu right \
+  --set cpu update_freq=3 icon= icon.color=$MAUVE script="$PLUGINS/cpu.sh"
 
 sketchybar --update

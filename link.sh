@@ -10,7 +10,7 @@ for d in "$DOTFILES" "$AGENTS" "$AGENT_SKILLS"; do
 done
 
 # Whole-folder (or single top-level file) links into ~/.config
-CONFIG_ITEMS="aerospace atuin btop gh-dash helix herdr jj kitty mole neofetch rex sketchybar starship.toml zed zellij"
+CONFIG_ITEMS="aerospace atuin btop gh-dash helix jj kitty mole neofetch rex sketchybar starship.toml zed zellij"
 BACKUP="$HOME/.config-backup-$(date +%Y-%m-%d-%H%M%S)"
 
 link() { # link <source> <target>: point target at source; move a real file/folder in the way to $BACKUP
@@ -45,6 +45,10 @@ for item in $CONFIG_ITEMS; do link "$DOTFILES/$item" "$HOME/.config/$item"; done
 # fish: per file (*.fish only, never fish_variables), so conf.d can also hold this user's own files
 link_each "$DOTFILES/fish" "$HOME/.config/fish" '*.fish'
 for d in completions conf.d functions; do link_each "$DOTFILES/fish/$d" "$HOME/.config/fish/$d" '*.fish'; done
+
+# herdr: keeps its running state (sockets, session.json, logs) next to the config
+real_dir "$HOME/.config/herdr"
+link "$DOTFILES/herdr/config.toml" "$HOME/.config/herdr/config.toml"
 
 # gh: config only; hosts.yml (account) stays per user
 real_dir "$HOME/.config/gh"

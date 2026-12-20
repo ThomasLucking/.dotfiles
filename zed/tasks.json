@@ -1,0 +1,12 @@
+// Global Zed tasks. Docs: https://zed.dev/docs/tasks
+[
+  {
+    // Opens the current file's PDF (notes.typ -> notes.pdf), or a file picker.
+    // Source: ~/dev/zed-pdf
+    "label": "Open PDF",
+    "command": "open",
+    "args": ["-b", "dev.zed-pdf", "${ZED_FILE:.}"],
+    "reveal": "never",
+    "hide": "on_success",
+  },
+]

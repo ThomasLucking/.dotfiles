@@ -13,7 +13,7 @@ Estimated time: 1.5–2 hours in one sitting.
 /Users/Shared/agent-skills  ← old ~/.agents/skills of both users merged, plus mermaid-skill (same ACL)
 
 each user:
-  ~/.config/<app>          → /Users/Shared/dotfiles/<app>        (whole folder: helix, zed, aerospace, btop, atuin, mole, …)
+  ~/.config/<app>          → /Users/Shared/dotfiles/<app>        (whole folder: helix, zed, aerospace, btop, atuin, mole, …; herdr per file)
   ~/.config/fish/          real folder; config.fish, functions/*, shared conf.d/* linked per file
   ~/.config/gh/config.yml  → per-file link (hosts.yml stays per user)
   ~/.claude/settings.json  → /Users/Shared/dotfiles/claude/settings.json   (one hop only)

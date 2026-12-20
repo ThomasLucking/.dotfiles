@@ -1,17 +1,11 @@
 #!/bin/bash
-source "$HOME/.config/sketchybar/colors.sh"
-
-INFO="$(pmset -g batt)"
-PCT=$(echo "$INFO" | grep -Eo '[0-9]+%' | tr -d '%')
+source "$CONFIG_DIR/colors.sh"
+BATT=$(pmset -g batt)
+PCT=$(grep -Eo '[0-9]+%' <<<"$BATT" | tr -d %)
 [ -z "$PCT" ] && exit 0
-
-case $PCT in
-  9[0-9]|100) ICON=󰁹 COLOR=$GREEN ;;
-  [6-8][0-9]) ICON=󰂀 COLOR=$GREEN ;;
-  [3-5][0-9]) ICON=󰁾 COLOR=$YELLOW ;;
-  [1-2][0-9]) ICON=󰁼 COLOR=$PEACH ;;
-  *)          ICON=󰁺 COLOR=$RED ;;
-esac
-echo "$INFO" | grep -q 'AC Power' && ICON=󰂄
-
-sketchybar --set "$NAME" icon="$ICON" icon.color=$COLOR label="$PCT%"
+if grep -q 'AC Power' <<<"$BATT"; then ICON=󰂄; COLOR=$GREEN
+elif [ "$PCT" -gt 60 ]; then ICON=󰁹; COLOR=$GREEN
+elif [ "$PCT" -gt 30 ]; then ICON=󰁾; COLOR=$YELLOW
+elif [ "$PCT" -gt 15 ]; then ICON=󰁻; COLOR=$PEACH
+else ICON=󰂃; COLOR=$RED; fi
+sketchybar --set $NAME icon=$ICON icon.color=$COLOR label="${PCT}%"
