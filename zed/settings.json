@@ -105,11 +105,8 @@
         ],
       },
     },
-    // Rust: uses the rustup rust-analyzer component, so it always matches your toolchain.
+    // Rust: rust-analyzer found on PATH (~/.cargo/bin via rustup), per user.
     "rust-analyzer": {
-      "binary": {
-        "path": "/Users/thomaslucking/.cargo/bin/rust-analyzer",
-      },
       "initialization_options": {
         // Clippy lints on every save (more and better hints than plain `cargo check`)
         "check": {

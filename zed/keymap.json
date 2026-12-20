@@ -18,4 +18,9 @@
       // "j k": "vim::NormalBefore"
     },
   },
+  {
+    "bindings": {
+      "cmd-shift-g": "git_panel::Toggle"
+    }
+  }
 ]

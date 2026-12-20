@@ -43,7 +43,7 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
 # Workspace 2 always lives on the external monitor (matched by name, not index)
 [workspace-to-monitor-force-assignment]
-2 = ['PHL 279C9', 'DELL']
+2 = ['LC32G5xT', 'PHL 279C9', 'DELL']
 
 # Physical key positions — fine for Swiss QWERTZ since no binding uses Y/Z
 [key-mapping]

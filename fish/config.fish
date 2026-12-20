@@ -1,6 +1,12 @@
+# Homebrew first: apps launched by AeroSpace/launchd get a bare PATH without it
+test -x /opt/homebrew/bin/brew; and /opt/homebrew/bin/brew shellenv fish | source
+# dotnetup's .NET (set in conf.d/dotnetup.fish) must beat /opt/homebrew/bin/dotnet
+set -q DOTNET_ROOT; and fish_add_path --move --path $HOME/.dotnetup $DOTNET_ROOT
+
 # PATH (fish_add_path skips dirs that don't exist)
 fish_add_path $HOME/.local/bin
 fish_add_path /Library/TeX/texbin
+fish_add_path $HOME/.dotnet/tools
 fish_add_path $HOME/.bun/bin
 fish_add_path $HOME/Library/pnpm
 fish_add_path "$HOME/Library/Application Support/Herd/bin"
@@ -17,7 +23,7 @@ set -gx PHP_INI_SCAN_DIR $HOME/.config/herd-lite/bin $PHP_INI_SCAN_DIR
 set -gx HERD_PHP_84_INI_SCAN_DIR "$HOME/Library/Application Support/Herd/config/php/84/"
 
 # nnn
-set -gx EDITOR code
+set -gx EDITOR hx
 set -gx NNN_SEL /tmp/.sel
 set -gx NNN_PLUG 'p:preview-tui;c:cpfile;o:fzopen'
 set -gx NNN_COLORS 4321
@@ -55,6 +61,7 @@ if status is-interactive
     alias sail=./vendor/bin/sail
     command -q kitty; and alias ssh="kitty +kitten ssh"
 
-    starship init fish | source
-    zoxide init fish | source
+    command -q starship; and starship init fish | source
+    command -q zoxide; and zoxide init fish | source
 end
+

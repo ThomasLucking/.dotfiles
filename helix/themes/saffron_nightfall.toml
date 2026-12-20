@@ -1,0 +1,94 @@
+# Saffron Nightfall — ported from Rex's built-in theme
+
+"ui.background" = { bg = "bg" }
+"ui.text" = "fg"
+"ui.text.focus" = { fg = "fg_bright", modifiers = ["bold"] }
+"ui.cursor" = { fg = "bg", bg = "saffron" }
+"ui.cursor.primary" = { fg = "bg", bg = "saffron" }
+"ui.cursor.match" = { fg = "saffron", modifiers = ["bold", "underlined"] }
+"ui.selection" = { bg = "selection" }
+"ui.selection.primary" = { bg = "selection" }
+"ui.cursorline.primary" = { bg = "black" }
+"ui.cursorline.secondary" = { bg = "black" }
+"ui.linenr" = { fg = "gray" }
+"ui.linenr.selected" = { fg = "saffron", modifiers = ["bold"] }
+"ui.statusline" = { fg = "fg", bg = "black" }
+"ui.statusline.inactive" = { fg = "gray", bg = "black" }
+"ui.statusline.normal" = { fg = "bg", bg = "blue", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "bg", bg = "green", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "bg", bg = "magenta", modifiers = ["bold"] }
+"ui.popup" = { fg = "fg", bg = "black" }
+"ui.window" = { fg = "gray" }
+"ui.help" = { fg = "fg", bg = "black" }
+"ui.menu" = { fg = "fg", bg = "black" }
+"ui.menu.selected" = { fg = "fg_bright", bg = "selection" }
+"ui.virtual.whitespace" = { fg = "gray" }
+"ui.virtual.ruler" = { bg = "black" }
+"ui.virtual.indent-guide" = { fg = "black" }
+"ui.virtual.inlay-hint" = { fg = "gray" }
+"ui.highlight" = { bg = "selection" }
+
+"comment" = { fg = "gray", modifiers = ["italic"] }
+"keyword" = "magenta"
+"keyword.control" = "magenta"
+"operator" = "cyan"
+"punctuation" = "silver"
+"string" = "green"
+"string.special" = "bright_green"
+"constant" = "saffron"
+"constant.numeric" = "saffron"
+"constant.character.escape" = "cyan"
+"variable" = "fg"
+"variable.builtin" = "red"
+"variable.parameter" = "bright_red"
+"function" = "blue"
+"function.macro" = "bright_blue"
+"type" = "yellow_soft"
+"type.builtin" = "yellow_soft"
+"constructor" = "yellow_soft"
+"tag" = "red"
+"attribute" = "cyan"
+"namespace" = "bright_cyan"
+"label" = "saffron"
+"special" = "bright_blue"
+
+"markup.heading" = { fg = "saffron", modifiers = ["bold"] }
+"markup.bold" = { modifiers = ["bold"] }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.link.url" = { fg = "blue", modifiers = ["underlined"] }
+"markup.link.text" = "cyan"
+"markup.quote" = "gray"
+"markup.raw" = "green"
+
+"diff.plus" = "green"
+"diff.minus" = "red"
+"diff.delta" = "saffron"
+
+"error" = "red"
+"warning" = "saffron"
+"info" = "blue"
+"hint" = "cyan"
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "saffron", style = "curl" } }
+"diagnostic.info" = { underline = { color = "blue", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "cyan", style = "curl" } }
+
+[palette]
+bg = "#131320"
+fg = "#d9d4c8"
+fg_bright = "#f1ecdf"
+selection = "#33324e"
+saffron = "#ffc247"
+yellow_soft = "#ffd36e"
+black = "#1e1e30"
+gray = "#625f72"
+silver = "#b7b2a5"
+red = "#e0705f"
+bright_red = "#ee8b7a"
+green = "#9cb56b"
+bright_green = "#b6cc87"
+blue = "#7d8fd0"
+bright_blue = "#98a9e0"
+magenta = "#bb87c0"
+cyan = "#76b7ad"
+bright_cyan = "#93cfc5"

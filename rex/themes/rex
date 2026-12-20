@@ -1,0 +1,32 @@
+# Rex theme (Ghostty format)
+# Palette from helix/themes/rex.toml and zed/themes/rex.json (terminal.ansi.*)
+
+# Standard colors (0-15)
+palette = 0=#10120F
+palette = 1=#FF6E81
+palette = 2=#8FD19E
+palette = 3=#E5C07B
+palette = 4=#8FA0FF
+palette = 5=#C989FE
+palette = 6=#7FD1CC
+palette = 7=#ECECEA
+palette = 8=#4A5246
+palette = 9=#FF8D9B
+palette = 10=#A9E3B5
+palette = 11=#F0D39C
+palette = 12=#AEBBFF
+palette = 13=#DDB0FF
+palette = 14=#9EE3DE
+palette = 15=#FFFFFF
+
+# Terminal background and foreground
+background = #10120F
+foreground = #ECECEA
+
+# Cursor colors
+cursor-color = #C989FE
+cursor-text = #10120F
+
+# Selection colors
+selection-background = #2C332A
+selection-foreground = #ECECEA

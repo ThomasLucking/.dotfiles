@@ -14,7 +14,6 @@ opencode/package-lock.json
 
 # claude code: track config only, ignore runtime state
 claude/*
-!claude/CLAUDE.md
 !claude/settings.json
 !claude/statusline.sh
 !claude/statusline-command.sh
@@ -25,3 +24,15 @@ claude/skills/synced/
 # credentials
 context7/
 result
+
+# per-user state, logs, secrets (see .wayfinder/two-user-sync issue 09)
+raycast/
+configstore/
+elinks/
+psysh/
+uv/uv-receipt.json
+gh/hosts.yml
+fish/fish_variables
+mole/*.log
+*.pre-restore
+__pycache__/

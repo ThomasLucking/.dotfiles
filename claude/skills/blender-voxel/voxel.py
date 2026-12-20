@@ -262,8 +262,30 @@ def remove_default_cube():
 
 # ---------------------------------------------------------------- build
 
+_SHADES = (-1.0, -0.35, 0.35, 1.0)
+
+
+def _apply_grain(V, colors, metallic, grain):
+    """Split every key into 4 brightness variants chosen by a hash of the voxel position."""
+    used = set(V.values())
+    V2 = {}
+    for (x, y, z), k in V.items():
+        h = ((x * 73856093) ^ (y * 19349663) ^ (z * 83492791)) >> 3
+        V2[(x, y, z)] = f'{k}~{h & 3}'
+    colors2, metal2 = {}, set()
+    for k in colors:
+        if k not in used:
+            continue
+        for i, sh in enumerate(_SHADES):
+            f = 1 + grain * sh
+            colors2[f'{k}~{i}'] = tuple(min(max(c * f, 0.0), 1.0) for c in colors[k])
+            if k in metallic:
+                metal2.add(f'{k}~{i}')
+    return V2, colors2, tuple(metal2)
+
+
 def build(name, V, colors, size=VOXEL_SIZE, metallic=(), mesh='greedy', materials='palette',
-          collider=False, replace=True, remove_cube=True):
+          collider=False, replace=True, remove_cube=True, grain=0.08):
     """One mesh object at the origin, centred on x/y, feet on z=0, only exposed faces.
 
     mesh:      'greedy' (merged rectangles, default), 'faces' (one quad per voxel face),
@@ -272,9 +294,14 @@ def build(name, V, colors, size=VOXEL_SIZE, metallic=(), mesh='greedy', material
                or 'separate' (one flat material per colour key)
     collider:  add a '<name>-convcolonly' bounding box for Godot's importer
     replace:   delete an existing object called `name` (and its children) first
+    grain:     per-voxel brightness noise (0 = off, 0.08 = subtle texture, 0.15 = strong);
+               each colour key gets 4 shade variants picked by a position hash, so surfaces
+               look textured (fabric, skin, wood) while staying flat-shaded and palette-based
     """
     if not V:
         raise ValueError('V is empty')
+    if grain:
+        V, colors, metallic = _apply_grain(V, colors, metallic, grain)
     warnings = []
     if min(abs(size - VOXEL_SIZE), abs(size - FINE_SIZE)) > 1e-9:
         warnings.append(f'size {size} not {VOXEL_SIZE} or {FINE_SIZE}: rescale shape coords instead')

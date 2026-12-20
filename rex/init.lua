@@ -78,6 +78,7 @@ rex.bind("locked/ctrl+g", "client.mode.exit_all")
 
 rex.bind("cmd+left", "pane.move", {direction = "left"})
 rex.bind("cmd+right", "pane.move", {direction = "right"})
+rex.bind("cmd+shift+f", "pane.zoom")
 
 -- pane (config.kdl:9-29, :208)
 rex.bind("pane/left",  "pane.focus", { direction = "left" })

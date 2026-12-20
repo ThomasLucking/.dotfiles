@@ -1,25 +1,36 @@
 # dotfiles
 
-This repo **is** `~/.config`. Clone it there; tools pick their config up from their usual paths.
+Shared by two macOS users on one Mac (`thomaslucking`, `jobtrekwork`). One checkout lives at
+`/Users/Shared/dotfiles` with an inheritable `group:staff` ACL. Each user's home links into it, so an
+edit made by either user shows up for both straight away. Global Claude instructions live in a second
+shared checkout, `/Users/Shared/agents` (ThomasLucking/agents). Third-party skills live in `/Users/Shared/agent-skills`.
 
-## New machine setup
+Why it is built this way, and the full setup spec: [.wayfinder/two-user-sync/SPEC.md](.wayfinder/two-user-sync/SPEC.md).
 
-1. Back up anything already in `~/.config`, then clone:
-   ```sh
-   mv ~/.config ~/.config.old 2>/dev/null
-   git clone git@github.com:ThomasLucking/.dotfiles.git ~/.config
-   ```
-2. Point Claude Code at its config:
-   ```sh
-   ln -s ~/.config/claude ~/.claude
-   touch ~/.claude/.i-have-adhd-always
-   ```
-3. Copy `~/.agents/skills` from the old machine. 31 skills in `claude/skills/` are symlinks into it and stay broken without it.
-4. Start `claude` and install the plugins in `claude/settings.json` → `enabledPlugins` (`/plugin` if not prompted).
+## Daily use
 
-## Gotchas
+- Edit configs as usual (`~/.config/helix/...` and the rest are links into the shared checkout). Commit and push from `/Users/Shared/dotfiles`.
+- `brew` is a fish function (`fish/functions/brew.fish`). Run as `jobtrekwork`, it calls Homebrew as `thomaslucking`.
+  After `install`, `uninstall`/`remove`/`rm`, `reinstall`, `tap` or `untap` it refreshes `Brewfile`, which is a snapshot only. Never run `brew bundle cleanup`.
+- Added a new app folder or file to the repo? Add it to `link.sh` and re-run `sh /Users/Shared/dotfiles/link.sh` as each user.
 
-- `claude/settings.json` hardcodes `/Users/thomaslucking/` for the herdr hook. Different username = edit that path.
-- Not tracked here: `~/.zshrc`, `~/.gitconfig`, `~/.ssh`, Homebrew packages. Copy them separately.
-- `claude/` tracks config only (`CLAUDE.md`, `settings.json`, statusline, hooks, skills). Sessions, history and caches are gitignored.
-- Credentials (`context7/`) are gitignored. Log in again (`npx ctx7@latest login`).
+## Per user, never in this repo
+
+- `~/.gitconfig` (each user's own email).
+- Real (non-link) files in `~/.config/fish/conf.d/`, e.g. `dotnetup.fish`.
+- `~/.config/gh/hosts.yml`, `fish_variables`, Claude memory and plugins, Raycast.
+- Personal lines in `~/.claude/CLAUDE.md`, below the `@/Users/Shared/agents/global-CLAUDE.md` import.
+
+## Setting up a user (or a new Mac)
+
+1. If needed, create the shared folders with the ACL and clone into them: SPEC.md, Phase 2.
+2. `git config --global --add safe.directory /Users/Shared/dotfiles` (and the same for `/Users/Shared/agents`).
+3. `sh /Users/Shared/dotfiles/link.sh`. Anything in the way gets moved to `~/.config-backup-<date>/`.
+4. New Mac only: `brew bundle --file=/Users/Shared/dotfiles/Brewfile`.
+
+## Repair
+
+Permissions drifted (a file moved in with `mv`, or a Time Machine restore):
+`chmod -R +a "group:staff allow list,add_file,search,delete,add_subdirectory,delete_child,readattr,writeattr,readextattr,writeextattr,readsecurity,writesecurity,read,write,append,execute,file_inherit,directory_inherit" /Users/Shared/dotfiles`
+
+Tests for `link.sh`: `sh tests/link_test.sh`.
