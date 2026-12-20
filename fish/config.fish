@@ -3,8 +3,22 @@ test -x /opt/homebrew/bin/brew; and /opt/homebrew/bin/brew shellenv fish | sourc
 # dotnetup's .NET (set in conf.d/dotnetup.fish) must beat /opt/homebrew/bin/dotnet
 set -q DOTNET_ROOT; and fish_add_path --move --path $HOME/.dotnetup $DOTNET_ROOT
 
+# source a tool's init script from cache; regenerate when the binary changes (per user, in ~/.cache)
+function __cached_init --argument-names name
+    set -l bin (command -s $name); or return
+    set -l cache $HOME/.cache/fish/$name-init.fish
+    if not test -s $cache; or test $bin -nt $cache
+        mkdir -p (path dirname $cache)
+        $argv[2..] >$cache
+    end
+    source $cache
+end
+
 # PATH (fish_add_path skips dirs that don't exist)
 fish_add_path $HOME/.local/bin
+fish_add_path $HOME/.cargo/bin $HOME/.deno/bin /Library/Frameworks/Python.framework/Versions/3.13/bin $HOME/.nvm/versions/node/v22.22.0/bin
+fish_add_path --global --move --path $HOME/.laravel/bin
+fish_add_path --append $HOME/.kiri/bin
 fish_add_path /Library/TeX/texbin
 fish_add_path $HOME/.dotnet/tools
 fish_add_path $HOME/.bun/bin
@@ -61,7 +75,7 @@ if status is-interactive
     alias sail=./vendor/bin/sail
     command -q kitty; and alias ssh="kitty +kitten ssh"
 
-    command -q starship; and starship init fish | source
-    command -q zoxide; and zoxide init fish | source
+    __cached_init starship starship init fish --print-full-init
+    __cached_init zoxide zoxide init fish
 end
 
